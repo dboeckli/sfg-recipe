@@ -19,7 +19,7 @@ jobs:
       packages: write
 
     steps:
-      - uses: actions/delete-package-versions@v5
+      - uses: actions/delete-package-versions@e5bc658cc4c965c472efe991f8beea3981499c55 # v5
         id: delete-all-feature-and-pr-package
         if: false
         with:
@@ -30,7 +30,7 @@ jobs:
           # Effectively, it targets only feature and PR packages for deletion
           ignore-versions: '^((?!(_feature_|_PR_feature_)).)*$'
 
-      - uses: actions/delete-package-versions@v5
+      - uses: actions/delete-package-versions@e5bc658cc4c965c472efe991f8beea3981499c55 # v5
         id: delete-all-packages
         if: false
         with:
