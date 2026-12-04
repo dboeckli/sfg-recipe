@@ -1,5 +1,13 @@
 # Spring Boot Recipe Application
 
+[![Maven Build](https://github.com/dboeckli/sfg-recipe/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/sfg-recipe/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sfg-recipe&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_sfg-recipe)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sfg-recipe&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_sfg-recipe)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sfg-recipe&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sfg-recipe)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sfg-recipe&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sfg-recipe)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sfg-recipe&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sfg-recipe)
+
 This application is a Spring Boot-based recipe management system. It includes a web interface accessible at `localhost:8080`, built using Bootstrap for styling and Thymeleaf for server-side templating. The application uses an H2 in-memory database to store and retrieve recipe data.
 
 ## Features
@@ -51,43 +59,12 @@ IntelliJ MCP server.
 ### Start the sandbox (OpenCode)
 
 ```powershell
-sbx run opencode `
-    --kit "git+https://codeberg.org/dboeckli/opencode-sandbox-kit.git#dir=opencode-agent" `
-    --template docker.cloudsmith.io/dboeckli/sbx/sbx-opencode-tooling:latest `
+sbx run docker.io/domboeckli/sbx-opencode:latest `
     --skills=off `
-    --static-mcp idea `
+    --static-mcp idea,k8s,docker `
     . `
-    "$env:USERPROFILE\.kube:ro" `
     "C:\development\maven-repo:ro"
 ```
-
-Claude Code:
-
-```powershell
-sbx run claude `
-    --kit "git+https://codeberg.org/dboeckli/opencode-sandbox-kit.git#dir=opencode-agent" `
-    --template docker.cloudsmith.io/dboeckli/sbx/sbx-claude-tooling:latest `
-    --skills=off `
-    --static-mcp idea `
-    . `
-    "$env:USERPROFILE\.kube:ro" `
-    "C:\development\maven-repo:ro"
-```
-
-Mammouth Code:
-
-```powershell
-sbx run "git+https://codeberg.org/dboeckli/opencode-sandbox-kit.git#dir=mammouth-agent" `
-    --kit-arg imageTag=latest `
-    --skills=off `
-    --static-mcp idea `
-    . `
-    "$env:USERPROFILE\.kube:ro" `
-    "C:\development\maven-repo:ro"
-```
-
-- `"$env:USERPROFILE\.kube:ro"` — optional Kubernetes support (kubectl/helm in the Docker Desktop cluster)
-- `"C:\development\maven-repo:ro"` — read-only host Maven cache (avoids re-downloading cached dependencies)
 
 ### Sandbox quirk
 
@@ -178,3 +155,7 @@ curl http://localhost:30080/actuator/health
 Ready-made requests for all actuator endpoints are in `httpRequests/actuator.http` (use the `k8s`
 environment, port 30080).
 
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Boot courses on Udemy.
